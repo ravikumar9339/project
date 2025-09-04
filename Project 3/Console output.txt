@@ -1,0 +1,35 @@
+1. Checkout SCM
+[Fetching changes from the remote Git repository
+Checking out Revision d9a99407855368d6e0ca8fb7410aaf61c3266c47 (refs/remotes/origin/dev)
+Commit message: "Update Jenkinsfile"
+]
+✅ Success — Jenkins pulled the dev branch from your GitHub repo.
+
+2. Docker Build
+[+ docker build -t ravimccullum/devops-build:dev-10 .
+Successfully built c76b1c650719
+Successfully tagged ravimccullum/devops-build:dev-10
+]
+✅ Success — Docker image built locally and tagged as ravimccullum/devops-build:dev-10.
+
+3. Docker Login
+[+ docker login -u ravimccullum --password-stdin
+Login Succeeded]
+✅ Success — Jenkins authenticated to Docker Hub using your credentials.
+
+4. Docker Push
+[+ docker push ravimccullum/devops-build:dev-10
+...
+dev-10: digest: sha256:... size: 2199]
+✅ Success — The image ravimccullum/devops-build:dev-10 was successfully pushed to Docker Hub.
+
+
+✅ Final verdict
+
+Checkout → Success
+
+Docker Build → Success
+
+Docker Login → Success
+
+Docker Push → Success

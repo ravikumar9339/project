@@ -1,0 +1,115 @@
+Started by user admin
+Obtained Jenkinsfile from git https://github.com/ravikumar9339/devops-build.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/dev-build
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential github-creds
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/dev-build/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/ravikumar9339/devops-build.git # timeout=10
+Fetching upstream changes from https://github.com/ravikumar9339/devops-build.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.43.0'
+using GIT_ASKPASS to set credentials 
+ > git fetch --tags --force --progress -- https://github.com/ravikumar9339/devops-build.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/dev^{commit} # timeout=10
+Checking out Revision d9a99407855368d6e0ca8fb7410aaf61c3266c47 (refs/remotes/origin/dev)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f d9a99407855368d6e0ca8fb7410aaf61c3266c47 # timeout=10
+Commit message: "Update Jenkinsfile"
+ > git rev-list --no-walk d9a99407855368d6e0ca8fb7410aaf61c3266c47 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withCredentials
+Masking supported pattern matches of $DOCKERHUB or $DOCKERHUB_PSW
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Build Docker Image)
+[Pipeline] script
+[Pipeline] {
+Did you forget the `def` keyword? WorkflowScript seems to be setting a field named IMAGE_NAME (to a value of type GStringImpl) which could lead to memory leaks or other issues.
+[Pipeline] sh
++ docker build -t ravimccullum/devops-build:dev-10 .
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  2.626MB
+Step 1/4 : FROM nginx:alpine
+ ---> 4a86014ec699
+Step 2/4 : COPY . /usr/share/nginx/html
+ ---> Using cache
+ ---> 4878eb2ce5a4
+Step 3/4 : EXPOSE 80
+ ---> Using cache
+ ---> 0afc6dd5e6cd
+Step 4/4 : CMD ["nginx", "-g", "daemon off;"]
+ ---> Using cache
+ ---> c76b1c650719
+Successfully built c76b1c650719
+Successfully tagged ravimccullum/devops-build:dev-10
+[Pipeline] }
+[Pipeline] // script
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Login to DockerHub)
+[Pipeline] sh
+Warning: A secret was passed to "sh" using Groovy String interpolation, which is insecure.
+		 Affected argument(s) used the following variable(s): [DOCKERHUB_PSW]
+		 See https://jenkins.io/redirect/groovy-string-interpolation for details.
++ echo ****
++ docker login -u ravimccullum --password-stdin
+WARNING! Your password will be stored unencrypted in /var/lib/jenkins/.docker/config.json.
+Configure a credential helper to remove this warning. See
+https://docs.docker.com/engine/reference/commandline/login/#credential-stores
+
+Login Succeeded
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Push Docker Image)
+[Pipeline] sh
++ docker push ravimccullum/devops-build:dev-10
+The push refers to repository [docker.io/ravimccullum/devops-build]
+d624024ae15a: Preparing
+f9985d3fc94d: Preparing
+d208138be39d: Preparing
+a2b76470e8f1: Preparing
+917b2c97271e: Preparing
+16ca725632e5: Preparing
+7978a9c91f72: Preparing
+b6ff0212304e: Preparing
+418dccb7d85a: Preparing
+16ca725632e5: Waiting
+7978a9c91f72: Waiting
+b6ff0212304e: Waiting
+418dccb7d85a: Waiting
+917b2c97271e: Pushed
+a2b76470e8f1: Pushed
+d208138be39d: Pushed
+d624024ae15a: Pushed
+f9985d3fc94d: Pushed
+7978a9c91f72: Pushed
+16ca725632e5: Pushed
+b6ff0212304e: Pushed
+418dccb7d85a: Pushed
+dev-10: digest: sha256:551954c53ef431172299d8f8a9222a2383edcd8b633c2b88efbf5bf65adf2340 size: 2199
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // withCredentials
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
